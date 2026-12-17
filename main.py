@@ -10,9 +10,19 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Enforce the gate: one line, at most 25 words, 1-200 characters."""
+    if "\n" in line or not line.strip():
+        raise ValueError("letter must be a single non-empty line")
+    if len(line.split()) > 25:
+        raise ValueError("letter must be at most 25 words")
+    if not 1 <= len(line) <= 200:
+        raise ValueError("letter must be 1-200 characters")
+    return line
+
+
 def main() -> None:
-    assert len(LINE.split()) <= 25, "letter must be at most 25 words"
-    assert 1 <= len(LINE) <= 200, "letter must be 1-200 characters"
+    validate(LINE)
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8") as fh:
         fh.write(LINE + "\n")
